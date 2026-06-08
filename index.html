@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>캠퍼스 학식알리미</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Pretendard:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Campus Cafeteria Companion</p>
+          <h1>캠퍼스 학식알리미</h1>
+          <p class="hero-text">
+            오늘과 내일의 학식을 빠르게 확인하고, 마음에 드는 메뉴를 기록해보세요.
+          </p>
+        </div>
+        <form class="school-form" id="school-form">
+          <label for="school-name">학교 이름</label>
+          <div class="school-input-row">
+            <input
+              id="school-name"
+              name="school-name"
+              type="text"
+              maxlength="30"
+              placeholder="예: 한빛대학교"
+              autocomplete="organization"
+            />
+            <button type="submit">저장</button>
+          </div>
+          <p class="school-hint" id="school-status">학교 이름을 저장하면 다음 방문에도 유지됩니다.</p>
+        </form>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel spotlight">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker" id="current-date-label"></p>
+              <h2 id="view-title">오늘의 학식</h2>
+            </div>
+            <div class="view-switcher" role="tablist" aria-label="식단 보기 전환">
+              <button class="toggle-button is-active" id="today-button" type="button">오늘 보기</button>
+              <button class="toggle-button" id="tomorrow-button" type="button">내일 보기</button>
+            </div>
+          </div>
+
+          <article class="featured-menu" id="featured-menu">
+            <div class="menu-photo" id="menu-photo" aria-hidden="true"></div>
+            <div class="menu-details">
+              <div class="menu-badges">
+                <span class="badge" id="meal-time"></span>
+                <span class="badge badge-soft" id="menu-category"></span>
+              </div>
+              <h3 id="menu-title"></h3>
+              <p class="menu-description" id="menu-description"></p>
+              <ul class="menu-list" id="menu-list"></ul>
+
+              <div class="feedback-row">
+                <button class="like-button" id="like-button" type="button" aria-pressed="false">
+                  <span>❤</span>
+                  <strong id="like-count">0</strong>
+                </button>
+                <div class="star-rating" id="star-rating" aria-label="별점 남기기"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel insights">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">Weekly Board</p>
+              <h2>이번 주 인기 메뉴 TOP3</h2>
+            </div>
+          </div>
+          <ol class="top-list" id="top-list"></ol>
+        </section>
+
+        <section class="panel favorites">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">My Picks</p>
+              <h2>내가 좋아한 메뉴</h2>
+            </div>
+          </div>
+          <div class="favorites-list" id="favorites-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="favorite-item-template">
+      <article class="favorite-item">
+        <div class="favorite-thumb"></div>
+        <div class="favorite-copy">
+          <strong></strong>
+          <p></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
